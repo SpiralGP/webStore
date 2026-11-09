@@ -87,3 +87,7 @@ npm run dev | npm run build
   `.env` later, episode 19/20 — never commit them).
 - Boost skills (`livewire-development`, `tailwindcss-development`, `testing-best-practices`,
   `fortify-development`) are installed — use them when working in those areas.
+- Deferred: seeder `featured` flag uses `$sequence->index === 0`, which fires once globally —
+  only the first product's first image gets `featured=1`, other products get none. If the
+  intent is one featured image per product, revisit after the course (e.g. `index % 3 === 0`
+  or set `featured` via `afterCreating`).

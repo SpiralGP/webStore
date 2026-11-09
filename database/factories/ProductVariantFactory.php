@@ -18,7 +18,8 @@ class ProductVariantFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'colour' => $this->faker->randomElement(['red', 'blue', 'green', 'yellow', 'purple']),
+            'size' => $this->faker->randomElement(['S', 'M', 'L', 'XL']),
         ];
     }
 }
