@@ -33,8 +33,16 @@
             <label for="quantity">Quantity</label>
             <input type="number" id="quantity" wire:model="quantity" value="1" min="1">
         </div>
+
+        @error('variant')
+            <div class="mt-4 text-red-500">{{ $message }}</div>
+        @enderror
+        @error('quantity')
+            <div class="mt-4 text-red-500">{{ $message }}</div>
+        @enderror
+        
         <div class="mt-4">
-            <button class="bg-blue-500 text-white px-4 py-2 rounded">Add to Cart</button>
+            <x-button wire:click="addToCart" class="bg-blue-500 text-white px-4 py-2 rounded">Add to Cart</x-button>
         </div>
     </div>
 </div>
