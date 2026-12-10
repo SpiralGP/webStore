@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\CartItemFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,13 @@ class CartItem extends Model
 {
     /** @use HasFactory<CartItemFactory> */
     use HasFactory;
+
+    protected function total(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->variant->product->price->multiply($this->quantity),
+        );
+    }
 
     public function variant(): BelongsTo
     {
