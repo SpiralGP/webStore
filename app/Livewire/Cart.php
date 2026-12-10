@@ -9,7 +9,15 @@ class Cart extends Component
 {
     public function getItemsProperty()
     {
-        return CartFactory::make()->items;
+        return CartFactory::make()->items()->with('variant.product')->get();
+    }
+
+    public function deleteItem(int $itemId): void
+    {
+        CartFactory::make()->items()->where('id', $itemId)->delete();
+
+        $this->dispatch('productAddedToCart');
+        $this->dispatch('banner-message', style: 'success', message: 'Item removed from your cart.');
     }
 
     public function render()
