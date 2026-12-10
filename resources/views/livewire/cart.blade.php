@@ -13,8 +13,18 @@
                         <div>
                             {{ $item->variant->product->name }} Size: {{ $item->variant->size }} Color: {{ $item->variant->colour }}
                         </div>
-                        <div>
-                            {{ $item->quantity }}
+                        <div class="flex items-center gap-2">
+                            <button type="button" wire:click="decrement({{ $item->id }})" {{ $item->quantity === 1 ? 'disabled' : '' }} class="text-gray-500 hover:text-gray-800 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Decrease quantity">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+                                </svg>
+                            </button>
+                            <span>{{ $item->quantity }}</span>
+                            <button type="button" wire:click="increment({{ $item->id }})" class="text-gray-500 hover:text-gray-800" aria-label="Increase quantity">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                </svg>
+                            </button>
                         </div>
                         <div>
                             <button type="button" wire:click="deleteItem({{ $item->id }})" class="text-gray-500 hover:text-red-600" aria-label="Remove item">

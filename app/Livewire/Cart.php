@@ -12,6 +12,20 @@ class Cart extends Component
         return CartFactory::make()->items()->with('variant.product')->get();
     }
 
+    public function increment(int $itemId): void
+    {
+        CartFactory::make()->items()->where('id', $itemId)->increment('quantity');
+
+        $this->dispatch('productAddedToCart');
+    }
+
+    public function decrement(int $itemId): void
+    {
+        CartFactory::make()->items()->where('id', $itemId)->where('quantity', '>', 1)->decrement('quantity');
+
+        $this->dispatch('productAddedToCart');
+    }
+
     public function deleteItem(int $itemId): void
     {
         CartFactory::make()->items()->where('id', $itemId)->delete();
