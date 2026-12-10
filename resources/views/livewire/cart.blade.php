@@ -4,15 +4,17 @@
             @if ($this->items->isEmpty())
                 <p class="text-gray-500">Your cart is empty.</p>
             @else
-                <div class="grid grid-cols-[1fr_auto_auto] gap-x-8 gap-y-4 items-center">
+                <div class="grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-8 gap-y-4 items-center">
                     <div class="font-semibold">Product</div>
+                    <div class="font-semibold">Size</div>
+                    <div class="font-semibold">Color</div>
                     <div class="font-semibold">Quantity</div>
                     <div></div>
 
                     @foreach ($this->items as $item)
-                        <div>
-                            {{ $item->variant->product->name }} Size: {{ $item->variant->size }} Color: {{ $item->variant->colour }}
-                        </div>
+                        <div>{{ $item->variant->product->name }}</div>
+                        <div>{{ $item->variant->size }}</div>
+                        <div>{{ $item->variant->colour }}</div>
                         <div class="flex items-center gap-2">
                             <button type="button" wire:click="decrement({{ $item->id }})" {{ $item->quantity === 1 ? 'disabled' : '' }} class="text-gray-500 hover:text-gray-800 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Decrease quantity">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
