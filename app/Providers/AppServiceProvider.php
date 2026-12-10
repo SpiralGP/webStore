@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
@@ -25,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         DevCommands::artisan('serve --port=8001', 'server');
-
+        Model::unguard();
         Blade::stringable(function (Money $money) {
             $currencies = new ISOCurrencies;
             $numberFormatter = new \NumberFormatter('en_GB', \NumberFormatter::CURRENCY);
