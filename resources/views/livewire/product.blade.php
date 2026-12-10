@@ -1,13 +1,15 @@
-<div class="grid grid-cols-2 gap-10 py-12">
+<div class="py-12">
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
     <div class="space-y-4" x-data="{ image: '{{ asset($this->product->image?->path) }}' }">
         <div class="bg-white p-5 rounded-lg shadow">
-            <img x-bind:src="image" alt="{{ $this->product->name }}">
+            <img x-bind:src="image" class="w-full" alt="{{ $this->product->name }}">
         </div>
 
         <div class="grid grid-cols-4 gap-4">
             @foreach ($this->product->images as $image)
                 <div class="bg-white p-2 rounded shadow">
-                    <img src="{{ asset($image->path) }}" @click="image = '{{ asset($image->path) }}'" alt="{{ $this->product->name }}">
+                    <img src="{{ asset($image->path) }}" class="w-full cursor-pointer" @click="image = '{{ asset($image->path) }}'" alt="{{ $this->product->name }}">
                 </div>
             @endforeach
         </div>
@@ -43,6 +45,8 @@
         
         <div class="mt-4">
             <x-button wire:click="addToCart" class="bg-blue-500 text-white px-4 py-2 rounded">Add to Cart</x-button>
+        </div>
+    </div>
         </div>
     </div>
 </div>
