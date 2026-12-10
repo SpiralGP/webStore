@@ -1,3 +1,7 @@
 <div>
-    {{-- The Master doesn't talk, he acts. --}}
+    @foreach ($this->items as $item)
+        <div>
+            {{ $item->id }} {{ $item->product_variant_id }} - {{ $item->quantity }}
+        </div>
+    @endforeach
 </div>
