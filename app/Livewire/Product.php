@@ -13,8 +13,6 @@ class Product extends Component
 
     public ?int $variant = null;
 
-    public int $quantity = 1;
-
     public function mount(ProductModel $product): void
     {
         $this->product = $product;
@@ -24,10 +22,11 @@ class Product extends Component
     {
         $this->validate([
             'variant' => ['required', Rule::exists('product_variants', 'id')->where('product_id', $this->product->id)],
-            'quantity' => ['required', 'integer', 'min:1'],
         ]);
 
         $cart->add($this->variant);
+
+        $this->dispatch('banner-message', style: 'success', message: 'Your product has been added to your cart.');
     }
 
     public function render()

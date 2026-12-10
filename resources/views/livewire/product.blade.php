@@ -31,15 +31,8 @@
                 @endforeach
             </select>
         </div>
-        <div class="mt-4">
-            <label for="quantity">Quantity</label>
-            <input type="number" id="quantity" wire:model="quantity" value="1" min="1">
-        </div>
 
         @error('variant')
-            <div class="mt-4 text-red-500">{{ $message }}</div>
-        @enderror
-        @error('quantity')
             <div class="mt-4 text-red-500">{{ $message }}</div>
         @enderror
         
