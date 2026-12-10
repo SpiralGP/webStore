@@ -12,6 +12,11 @@ class Cart extends Component
         return CartFactory::make()->items()->with('variant.product')->get();
     }
 
+    public function getTotalProperty()
+    {
+        return CartFactory::make()->total;
+    }
+
     public function increment(int $itemId): void
     {
         CartFactory::make()->items()->where('id', $itemId)->increment('quantity');

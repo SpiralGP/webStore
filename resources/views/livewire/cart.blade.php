@@ -42,6 +42,11 @@
                             </div>
                         @endforeach
                     </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end gap-8">
+                        <span class="font-semibold">Total</span>
+                        <span class="font-semibold">{{ $this->total }}</span>
+                    </div>
                 @endif
             </div>
         </div>
