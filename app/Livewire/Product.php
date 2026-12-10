@@ -28,7 +28,7 @@ class Product extends Component
 
         $this->dispatch('banner-message', style: 'success', message: 'Your product has been added to your cart.');
 
-        $this->dispatch('product-added-to-cart');
+        $this->dispatch('productAddedToCart');
     }
 
     public function render()

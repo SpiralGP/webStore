@@ -8,7 +8,7 @@ use Livewire\Component;
 
 class NavigationCart extends Component
 {
-    #[On('product-added-to-cart')]
+    #[On('productAddedToCart')]
     public function refresh(): void {}
 
     public function getCartCountProperty()

@@ -5,7 +5,8 @@ use App\Livewire\StoreFront;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', StoreFront::class)->name('home');
-Route::get('/products/{product}', Product::class)->name('product.show');
+Route::get('/products/{product}', Product::class)->name('product');
+Route::get('/cart', Cart::class)->name('cart');
 
 Route::middleware([
     'auth:sanctum',
