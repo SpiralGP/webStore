@@ -15,8 +15,8 @@
                         <div></div>
 
                         @foreach ($this->items as $item)
-                            <div>{{ $item->variant->product->name }}</div>
-                            <div>{{ $item->variant->product->price }}</div>
+                            <div>{{ $item->product->name }}</div>
+                            <div>{{ $item->product->price }}</div>
                             <div>{{ $item->variant->colour }}</div>
                             <div>{{ $item->variant->size }}</div>
                             <div class="flex items-center gap-2">
@@ -42,12 +42,22 @@
                             </div>
                         @endforeach
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end gap-8">
-                        <span class="font-semibold">Total</span>
-                        <span class="font-semibold">{{ $this->total }}</span>
-                    </div>
                 @endif
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6 self-start space-y-4">
+                <div class="flex justify-between font-semibold">
+                    <span>Total</span>
+                    <span>{{ $this->total }}</span>
+                </div>
+                @auth
+                    <x-button class="w-full justify-center">Checkout</x-button>
+                @else
+                    <p class="text-sm text-gray-600">
+                        <a href="{{ route('login') }}" class="text-indigo-600 hover:underline">Login</a> or
+                        <a href="{{ route('register') }}" class="text-indigo-600 hover:underline">register</a> to continue
+                    </p>
+                @endauth
             </div>
         </div>
     </div>
