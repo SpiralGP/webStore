@@ -30,7 +30,8 @@ it('merges session cart items into the user cart', function () {
 it('authenticates valid credentials through the custom fortify callback', function () {
     $user = User::factory()->create();
 
-    $this->post('/login', ['email' => $user->email, 'password' => 'password']);
+    $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect('/cart');
 
     $this->assertAuthenticatedAs($user);
 });
