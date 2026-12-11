@@ -26,6 +26,8 @@ class Cart extends Component
     {
         $this->cart->items()->where('id', $itemId)->increment('quantity');
 
+        $this->cart->load(['items', 'items.product', 'items.variant']);
+
         $this->dispatch('productAddedToCart');
     }
 
@@ -33,12 +35,16 @@ class Cart extends Component
     {
         $this->cart->items()->where('id', $itemId)->where('quantity', '>', 1)->decrement('quantity');
 
+        $this->cart->load(['items', 'items.product', 'items.variant']);
+
         $this->dispatch('productAddedToCart');
     }
 
     public function deleteItem(int $itemId): void
     {
         $this->cart->items()->where('id', $itemId)->delete();
+
+        $this->cart->load(['items', 'items.product', 'items.variant']);
 
         $this->dispatch('productAddedToCart');
         $this->dispatch('banner-message', style: 'success', message: 'Item removed from your cart.');
